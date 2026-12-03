@@ -1,0 +1,17 @@
+{
+  "expected": {
+    "Status": "Current",
+    "Message": "Resource is always ready",
+    "Conditions": []
+  },
+  "input": {
+    "apiVersion": "batch/v1",
+    "kind": "CronJob",
+    "metadata": {
+      "generation": 1,
+      "name": "test",
+      "namespace": "qual"
+    },
+    "status": null
+  }
+}

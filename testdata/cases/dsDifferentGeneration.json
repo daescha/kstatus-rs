@@ -1,0 +1,31 @@
+{
+  "expected": {
+    "Status": "InProgress",
+    "Message": "DaemonSet generation is 2, but latest observed generation is 1",
+    "Conditions": [
+      {
+        "type": "Reconciling",
+        "status": "True",
+        "reason": "LatestGenerationNotObserved",
+        "message": "DaemonSet generation is 2, but latest observed generation is 1"
+      }
+    ]
+  },
+  "input": {
+    "apiVersion": "apps/v1",
+    "kind": "DaemonSet",
+    "metadata": {
+      "generation": 2,
+      "name": "test",
+      "namespace": "qual"
+    },
+    "status": {
+      "currentNumberScheduled": 4,
+      "desiredNumberScheduled": 4,
+      "numberAvailable": 4,
+      "numberReady": 4,
+      "observedGeneration": 1,
+      "updatedNumberScheduled": 4
+    }
+  }
+}

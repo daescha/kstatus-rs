@@ -1,0 +1,16 @@
+{
+  "expected": {
+    "Status": "Current",
+    "Message": "Service is ready",
+    "Conditions": []
+  },
+  "input": {
+    "apiVersion": "v1",
+    "kind": "Service",
+    "metadata": {
+      "generation": 1,
+      "name": "test",
+      "namespace": "qual"
+    }
+  }
+}

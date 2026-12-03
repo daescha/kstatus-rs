@@ -1,0 +1,27 @@
+{
+  "expected": {
+    "Status": "InProgress",
+    "Message": "Missing .status.desiredNumberScheduled",
+    "Conditions": [
+      {
+        "type": "Reconciling",
+        "status": "True",
+        "reason": "NoDesiredNumber",
+        "message": "Missing .status.desiredNumberScheduled"
+      }
+    ]
+  },
+  "input": {
+    "apiVersion": "apps/v1",
+    "kind": "DaemonSet",
+    "metadata": {
+      "generation": 1,
+      "name": "test",
+      "namespace": "qual"
+    },
+    "status": {
+      "currentReplicas": 1,
+      "observedGeneration": 1
+    }
+  }
+}

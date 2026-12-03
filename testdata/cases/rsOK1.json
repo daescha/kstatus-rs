@@ -1,0 +1,32 @@
+{
+  "expected": {
+    "Status": "Current",
+    "Message": "ReplicaSet is available. Replicas: 2",
+    "Conditions": []
+  },
+  "input": {
+    "apiVersion": "apps/v1",
+    "kind": "ReplicaSet",
+    "metadata": {
+      "generation": 1,
+      "name": "test",
+      "namespace": "qual"
+    },
+    "spec": {
+      "replicas": 2
+    },
+    "status": {
+      "availableReplicas": 2,
+      "conditions": [
+        {
+          "status": "False",
+          "type": "ReplicaFailure"
+        }
+      ],
+      "fullyLabeledReplicas": 2,
+      "observedGeneration": 1,
+      "readyReplicas": 2,
+      "replicas": 2
+    }
+  }
+}

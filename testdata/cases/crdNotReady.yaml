@@ -1,0 +1,12 @@
+apiVersion: something/v1
+kind: MyCR
+metadata:
+   generation: 1
+   name: test
+   namespace: qual
+status:
+   observedGeneration: 1
+   conditions:
+    - type: Ready 
+      status: "False"
+      reason: NotReadyYet

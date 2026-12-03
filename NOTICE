@@ -1,0 +1,5 @@
+kstatus-rs
+Copyright The kstatus-rs Authors.
+
+This crate is a Rust port of pkg/kstatus/status from github.com/fluxcd/cli-utils,
+Copyright 2019 The Kubernetes Authors, licensed under the Apache License, Version 2.0.

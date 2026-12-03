@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+   name: test
+   namespace: qual
+   generation: 1
+spec:
+   completions: 10
+   parallelism: 2
+status:
+   startTime: "2019-06-04T01:17:13Z"
+   succeeded: 3
+   failed: 1
+   active: 2
+   conditions:
+    - type: Failed 
+      status: "False"
+    - type: Complete 
+      status: "False"

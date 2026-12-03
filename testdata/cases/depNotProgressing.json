@@ -1,0 +1,44 @@
+{
+  "expected": {
+    "Status": "InProgress",
+    "Message": "ReplicaSet not Available",
+    "Conditions": [
+      {
+        "type": "Reconciling",
+        "status": "True",
+        "reason": "ReplicaSetNotAvailable",
+        "message": "ReplicaSet not Available"
+      }
+    ]
+  },
+  "input": {
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "metadata": {
+      "generation": 1,
+      "name": "test",
+      "namespace": "qual"
+    },
+    "spec": {
+      "progressDeadlineSeconds": 45
+    },
+    "status": {
+      "availableReplicas": 1,
+      "conditions": [
+        {
+          "reason": "Some reason",
+          "status": "False",
+          "type": "Progressing"
+        },
+        {
+          "status": "True",
+          "type": "Available"
+        }
+      ],
+      "observedGeneration": 1,
+      "readyReplicas": 1,
+      "replicas": 1,
+      "updatedReplicas": 1
+    }
+  }
+}

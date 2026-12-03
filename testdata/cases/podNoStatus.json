@@ -1,0 +1,22 @@
+{
+  "expected": {
+    "Status": "InProgress",
+    "Message": "Pod phase not available",
+    "Conditions": [
+      {
+        "type": "Reconciling",
+        "status": "True",
+        "reason": "PodNotObserved",
+        "message": "Pod phase not available"
+      }
+    ]
+  },
+  "input": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "metadata": {
+      "generation": 1,
+      "name": "test"
+    }
+  }
+}

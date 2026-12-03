@@ -1,0 +1,6 @@
+apiVersion: something/v1
+kind: MyCR
+metadata:
+   generation: 1
+   name: test
+   namespace: qual

@@ -1,0 +1,37 @@
+{
+  "expected": {
+    "Status": "Failed",
+    "Message": "Job Failed. failed: 1/4",
+    "Conditions": [
+      {
+        "type": "Stalled",
+        "status": "True",
+        "reason": "JobFailed",
+        "message": "Job Failed. failed: 1/4"
+      }
+    ]
+  },
+  "input": {
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+      "generation": 1,
+      "name": "test",
+      "namespace": "qual"
+    },
+    "spec": {
+      "completions": 4
+    },
+    "status": {
+      "conditions": [
+        {
+          "reason": "JobFailed",
+          "status": "True",
+          "type": "Failed"
+        }
+      ],
+      "failed": 1,
+      "succeeded": 3
+    }
+  }
+}

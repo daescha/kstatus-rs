@@ -1,0 +1,32 @@
+{
+  "expected": {
+    "Status": "InProgress",
+    "Message": "",
+    "Conditions": [
+      {
+        "type": "Reconciling",
+        "status": "True",
+        "reason": "NotReadyYet"
+      }
+    ]
+  },
+  "input": {
+    "apiVersion": "something/v1",
+    "kind": "MyCR",
+    "metadata": {
+      "generation": 1,
+      "name": "test",
+      "namespace": "qual"
+    },
+    "status": {
+      "conditions": [
+        {
+          "reason": "NotReadyYet",
+          "status": "False",
+          "type": "Ready"
+        }
+      ],
+      "observedGeneration": 1
+    }
+  }
+}

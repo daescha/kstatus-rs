@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+   generation: 1
+   name: test
+   namespace: qual
+status:
+   phase: Succeeded
+   conditions:
+    - type: Ready 
+      status: "False"
+      reason: PodCompleted
+

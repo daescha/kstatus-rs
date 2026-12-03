@@ -1,0 +1,23 @@
+{
+  "expected": {
+    "Status": "InProgress",
+    "Message": "Job not started",
+    "Conditions": [
+      {
+        "type": "Reconciling",
+        "status": "True",
+        "reason": "JobNotStarted",
+        "message": "Job not started"
+      }
+    ]
+  },
+  "input": {
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+      "generation": 1,
+      "name": "test",
+      "namespace": "qual"
+    }
+  }
+}

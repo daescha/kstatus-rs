@@ -1,0 +1,25 @@
+{
+  "expected": {
+    "Status": "Current",
+    "Message": "Pod is Ready",
+    "Conditions": []
+  },
+  "input": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "metadata": {
+      "generation": 1,
+      "name": "test",
+      "namespace": "qual"
+    },
+    "status": {
+      "conditions": [
+        {
+          "status": "True",
+          "type": "Ready"
+        }
+      ],
+      "phase": "Running"
+    }
+  }
+}

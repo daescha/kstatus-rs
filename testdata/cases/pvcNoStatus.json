@@ -1,0 +1,22 @@
+{
+  "expected": {
+    "Status": "InProgress",
+    "Message": "PVC is not Bound. phase: unknown",
+    "Conditions": [
+      {
+        "type": "Reconciling",
+        "status": "True",
+        "reason": "NotBound",
+        "message": "PVC is not Bound. phase: unknown"
+      }
+    ]
+  },
+  "input": {
+    "apiVersion": "v1",
+    "kind": "PersistentVolumeClaim",
+    "metadata": {
+      "generation": 1,
+      "name": "test"
+    }
+  }
+}

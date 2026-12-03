@@ -1,0 +1,22 @@
+{
+  "expected": {
+    "Status": "InProgress",
+    "Message": "Replicas: 0/1",
+    "Conditions": [
+      {
+        "type": "Reconciling",
+        "status": "True",
+        "reason": "LessReplicas",
+        "message": "Replicas: 0/1"
+      }
+    ]
+  },
+  "input": {
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "metadata": {
+      "generation": 1,
+      "name": "test"
+    }
+  }
+}

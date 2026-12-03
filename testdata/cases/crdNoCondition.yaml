@@ -1,0 +1,10 @@
+apiVersion: something/v1
+kind: MyCR
+metadata:
+   name: test
+   namespace: qual
+   generation: 1
+status:
+   conditions:
+    - type: SomeCondition 
+      status: "False"

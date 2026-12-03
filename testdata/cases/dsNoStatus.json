@@ -1,0 +1,22 @@
+{
+  "expected": {
+    "Status": "InProgress",
+    "Message": "DaemonSet status.observedGeneration not found",
+    "Conditions": [
+      {
+        "type": "Reconciling",
+        "status": "True",
+        "reason": "NoObservedGeneration",
+        "message": "DaemonSet status.observedGeneration not found"
+      }
+    ]
+  },
+  "input": {
+    "apiVersion": "apps/v1",
+    "kind": "DaemonSet",
+    "metadata": {
+      "generation": 1,
+      "name": "test"
+    }
+  }
+}

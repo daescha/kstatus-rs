@@ -1,0 +1,36 @@
+{
+  "expected": {
+    "Status": "Current",
+    "Message": "Job in progress. success:3, active: 2, failed: 1",
+    "Conditions": []
+  },
+  "input": {
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+      "generation": 1,
+      "name": "test",
+      "namespace": "qual"
+    },
+    "spec": {
+      "completions": 10,
+      "parallelism": 2
+    },
+    "status": {
+      "active": 2,
+      "conditions": [
+        {
+          "status": "False",
+          "type": "Failed"
+        },
+        {
+          "status": "False",
+          "type": "Complete"
+        }
+      ],
+      "failed": 1,
+      "startTime": "2019-06-04T01:17:13Z",
+      "succeeded": 3
+    }
+  }
+}

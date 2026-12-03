@@ -1,0 +1,26 @@
+{
+  "expected": {
+    "Status": "InProgress",
+    "Message": "MyCR generation is 2, but latest observed generation is 1",
+    "Conditions": [
+      {
+        "type": "Reconciling",
+        "status": "True",
+        "reason": "LatestGenerationNotObserved",
+        "message": "MyCR generation is 2, but latest observed generation is 1"
+      }
+    ]
+  },
+  "input": {
+    "apiVersion": "something/v1",
+    "kind": "MyCR",
+    "metadata": {
+      "generation": 2,
+      "name": "test",
+      "namespace": "qual"
+    },
+    "status": {
+      "observedGeneration": 1
+    }
+  }
+}

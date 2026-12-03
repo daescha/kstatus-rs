@@ -1,0 +1,39 @@
+{
+  "expected": {
+    "Status": "InProgress",
+    "Message": "Replica Failure condition. Check Pods",
+    "Conditions": [
+      {
+        "type": "Reconciling",
+        "status": "True",
+        "reason": "ReplicaFailure",
+        "message": "Replica Failure condition. Check Pods"
+      }
+    ]
+  },
+  "input": {
+    "apiVersion": "apps/v1",
+    "kind": "ReplicaSet",
+    "metadata": {
+      "generation": 1,
+      "name": "test",
+      "namespace": "qual"
+    },
+    "spec": {
+      "replicas": 4
+    },
+    "status": {
+      "availableReplicas": 4,
+      "conditions": [
+        {
+          "status": "True",
+          "type": "ReplicaFailure"
+        }
+      ],
+      "fullyLabeledReplicas": 4,
+      "observedGeneration": 1,
+      "readyReplicas": 4,
+      "replicas": 4
+    }
+  }
+}

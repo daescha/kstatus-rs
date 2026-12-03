@@ -1,0 +1,14 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+   name: test
+   namespace: qual
+   generation: 1
+spec:
+   replicas: 4
+status:
+   observedGeneration: 1
+   replicas: 4
+   readyReplicas: 4
+   availableReplicas: 2
+   fullyLabeledReplicas: 4

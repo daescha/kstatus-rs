@@ -1,0 +1,33 @@
+{
+  "expected": {
+    "Status": "InProgress",
+    "Message": "Ready: 2/4",
+    "Conditions": [
+      {
+        "type": "Reconciling",
+        "status": "True",
+        "reason": "LessReady",
+        "message": "Ready: 2/4"
+      }
+    ]
+  },
+  "input": {
+    "apiVersion": "apps/v1",
+    "kind": "ReplicaSet",
+    "metadata": {
+      "generation": 1,
+      "name": "test",
+      "namespace": "qual"
+    },
+    "spec": {
+      "replicas": 4
+    },
+    "status": {
+      "availableReplicas": 4,
+      "fullyLabeledReplicas": 4,
+      "observedGeneration": 1,
+      "readyReplicas": 2,
+      "replicas": 4
+    }
+  }
+}

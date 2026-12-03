@@ -1,0 +1,19 @@
+{
+  "expected": {
+    "Status": "Current",
+    "Message": "AllowedDisruptions has been computed.",
+    "Conditions": []
+  },
+  "input": {
+    "apiVersion": "policy/v1beta1",
+    "kind": "PodDisruptionBudget",
+    "metadata": {
+      "generation": 1,
+      "name": "test",
+      "namespace": "qual"
+    },
+    "status": {
+      "observedGeneration": 1
+    }
+  }
+}

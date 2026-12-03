@@ -1,0 +1,12 @@
+apiVersion: something/v1
+kind: MyCR
+metadata:
+   name: test
+   namespace: qual
+   generation: 1
+status:
+   conditions:
+    - type: Ready 
+      status: "True"
+      message: All looks ok
+      reason: AllOk

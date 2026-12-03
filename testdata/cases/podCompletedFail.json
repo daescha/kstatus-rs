@@ -1,0 +1,26 @@
+{
+  "expected": {
+    "Status": "Current",
+    "Message": "Pod has completed, but not successfully",
+    "Conditions": []
+  },
+  "input": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "metadata": {
+      "generation": 1,
+      "name": "test",
+      "namespace": "qual"
+    },
+    "status": {
+      "conditions": [
+        {
+          "reason": "PodCompleted",
+          "status": "False",
+          "type": "Ready"
+        }
+      ],
+      "phase": "Failed"
+    }
+  }
+}

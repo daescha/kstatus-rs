@@ -1,0 +1,34 @@
+{
+  "expected": {
+    "Status": "Failed",
+    "Message": "Pod could not be scheduled",
+    "Conditions": [
+      {
+        "type": "Stalled",
+        "status": "True",
+        "reason": "PodUnschedulable",
+        "message": "Pod could not be scheduled"
+      }
+    ]
+  },
+  "input": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "metadata": {
+      "creationTimestamp": "2020-01-01T00:00:00Z",
+      "generation": 1,
+      "name": "test",
+      "namespace": "qual"
+    },
+    "status": {
+      "conditions": [
+        {
+          "reason": "Unschedulable",
+          "status": "False",
+          "type": "PodScheduled"
+        }
+      ],
+      "phase": "Pending"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "expected": {
+    "Status": "InProgress",
+    "Message": "Pending termination: 4",
+    "Conditions": [
+      {
+        "type": "Reconciling",
+        "status": "True",
+        "reason": "ExtraPods",
+        "message": "Pending termination: 4"
+      }
+    ]
+  },
+  "input": {
+    "apiVersion": "apps/v1",
+    "kind": "StatefulSet",
+    "metadata": {
+      "generation": 1,
+      "name": "test",
+      "namespace": "qual"
+    },
+    "spec": {
+      "replicas": 4
+    },
+    "status": {
+      "currentReplicas": 4,
+      "observedGeneration": 1,
+      "readyReplicas": 4,
+      "replicas": 8
+    }
+  }
+}

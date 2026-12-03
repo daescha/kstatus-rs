@@ -1,0 +1,26 @@
+{
+  "expected": {
+    "Status": "Current",
+    "Message": "Resource is Ready",
+    "Conditions": []
+  },
+  "input": {
+    "apiVersion": "something/v1",
+    "kind": "MyCR",
+    "metadata": {
+      "generation": 1,
+      "name": "test",
+      "namespace": "qual"
+    },
+    "status": {
+      "conditions": [
+        {
+          "message": "All looks ok",
+          "reason": "AllOk",
+          "status": "True",
+          "type": "Ready"
+        }
+      ]
+    }
+  }
+}

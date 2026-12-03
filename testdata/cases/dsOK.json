@@ -1,0 +1,24 @@
+{
+  "expected": {
+    "Status": "Current",
+    "Message": "All replicas scheduled as expected. Replicas: 4",
+    "Conditions": []
+  },
+  "input": {
+    "apiVersion": "apps/v1",
+    "kind": "DaemonSet",
+    "metadata": {
+      "generation": 1,
+      "name": "test",
+      "namespace": "qual"
+    },
+    "status": {
+      "currentNumberScheduled": 4,
+      "desiredNumberScheduled": 4,
+      "numberAvailable": 4,
+      "numberReady": 4,
+      "observedGeneration": 1,
+      "updatedNumberScheduled": 4
+    }
+  }
+}

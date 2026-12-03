@@ -1,0 +1,31 @@
+{
+  "expected": {
+    "Status": "InProgress",
+    "Message": "Ready: 2/4",
+    "Conditions": [
+      {
+        "type": "Reconciling",
+        "status": "True",
+        "reason": "LessReady",
+        "message": "Ready: 2/4"
+      }
+    ]
+  },
+  "input": {
+    "apiVersion": "apps/v1",
+    "kind": "DaemonSet",
+    "metadata": {
+      "generation": 1,
+      "name": "test",
+      "namespace": "qual"
+    },
+    "status": {
+      "currentNumberScheduled": 4,
+      "desiredNumberScheduled": 4,
+      "numberAvailable": 4,
+      "numberReady": 2,
+      "observedGeneration": 1,
+      "updatedNumberScheduled": 4
+    }
+  }
+}

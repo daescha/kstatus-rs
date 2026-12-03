@@ -1,0 +1,17 @@
+[package]
+name = "kstatus"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Compute the reconcile status of Kubernetes resources; a port of kstatus"
+license = "Apache-2.0"
+repository = "https://github.com/daescha/kstatus-rs"
+keywords = ["kubernetes", "kstatus", "status", "k8s"]
+categories = ["api-bindings"]
+exclude = ["testdata/gen"]
+
+[dependencies]
+jiff = "1.1.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+thiserror = "2.0.21"

@@ -1,0 +1,9 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+   name: test
+   namespace: qual
+   generation: 1
+status:
+   observedGeneration: 1
+   currentReplicas: 1
