@@ -1,0 +1,36 @@
+{
+  "expected": {
+    "Status": "Failed",
+    "Message": "Progress deadline exceeded",
+    "Conditions": [
+      {
+        "type": "Stalled",
+        "status": "True",
+        "reason": "ProgressDeadlineExceeded",
+        "message": "took too long"
+      }
+    ]
+  },
+  "input": {
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "metadata": {
+      "generation": 1,
+      "name": "d"
+    },
+    "spec": {
+      "replicas": 1
+    },
+    "status": {
+      "conditions": [
+        {
+          "message": "took too long",
+          "reason": "ProgressDeadlineExceeded",
+          "status": "False",
+          "type": "Progressing"
+        }
+      ],
+      "observedGeneration": 1
+    }
+  }
+}

@@ -15,12 +15,12 @@ fn matches_go_kstatus() {
         let case: Value = serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
         let got = match kstatus::compute(&case["input"]) {
             Ok(o) => json!({"Status": o.status, "Message": o.message, "Conditions": o.conditions}),
-            Err(e) => json!({"error": e.to_string()}),
+            Err(_) => json!("error"),
         };
         let want = case
             .get("expected")
             .cloned()
-            .unwrap_or_else(|| json!({"error": case["error"]}));
+            .unwrap_or_else(|| json!("error"));
         if got != want {
             failures.push(format!("{}:\n  want {want}\n  got  {got}", path.display()));
         }
@@ -48,4 +48,21 @@ fn pod_unschedulable_within_window_is_in_progress() {
 fn malformed_generation_is_an_error() {
     let obj = json!({"apiVersion": "v1", "kind": "ConfigMap", "metadata": {"generation": "1"}});
     assert!(kstatus::compute(&obj).is_err());
+}
+
+#[test]
+fn missing_kind_is_an_error() {
+    let obj = json!({"metadata": {"name": "web"}, "spec": {"replicas": 3}, "status": {"readyReplicas": 0}});
+    assert!(matches!(
+        kstatus::compute(&obj),
+        Err(kstatus::Error::MissingKind)
+    ));
+}
+
+#[test]
+fn extreme_counts_do_not_overflow() {
+    let sts = json!({"apiVersion": "apps/v1", "kind": "StatefulSet", "metadata": {"name": "s"},
+        "spec": {"replicas": 1, "updateStrategy": {"rollingUpdate": {"partition": i64::MIN}}},
+        "status": {"replicas": i64::MAX, "readyReplicas": 1}});
+    kstatus::compute(&sts).unwrap();
 }

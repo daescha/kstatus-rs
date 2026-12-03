@@ -1,0 +1,13 @@
+{
+  "error": "unknown phase Exploded",
+  "input": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "metadata": {
+      "name": "p"
+    },
+    "status": {
+      "phase": "Exploded"
+    }
+  }
+}

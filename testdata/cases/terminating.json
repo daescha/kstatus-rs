@@ -1,0 +1,15 @@
+{
+  "expected": {
+    "Status": "Terminating",
+    "Message": "Resource scheduled for deletion",
+    "Conditions": []
+  },
+  "input": {
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "metadata": {
+      "deletionTimestamp": "2020-01-01T00:00:00Z",
+      "name": "t"
+    }
+  }
+}

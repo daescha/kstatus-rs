@@ -1,0 +1,11 @@
+{
+  "error": "looking up metadata.generation from resource: .metadata.generation accessor error: \u003cnil\u003e is of the type \u003cnil\u003e, expected int64",
+  "input": {
+    "apiVersion": "example.com/v1",
+    "kind": "Widget",
+    "metadata": {
+      "generation": null,
+      "name": "w"
+    }
+  }
+}

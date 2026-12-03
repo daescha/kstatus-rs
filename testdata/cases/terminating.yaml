@@ -1,0 +1,5 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: t
+  deletionTimestamp: "2020-01-01T00:00:00Z"

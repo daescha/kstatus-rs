@@ -1,0 +1,11 @@
+{
+  "error": "looking up metadata.deletionTimestamp from resource: .metadata.deletionTimestamp accessor error: \u003cnil\u003e is of the type \u003cnil\u003e, expected string",
+  "input": {
+    "apiVersion": "example.com/v1",
+    "kind": "Widget",
+    "metadata": {
+      "deletionTimestamp": null,
+      "name": "w"
+    }
+  }
+}

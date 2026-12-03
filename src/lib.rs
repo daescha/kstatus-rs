@@ -51,24 +51,37 @@ pub enum Error {
     FieldType { path: &'static str },
     #[error("status.conditions: {0}")]
     Conditions(#[from] serde_json::Error),
+    #[error("kind is missing")]
+    MissingKind,
+    #[error("status is not an object")]
+    StatusType,
     #[error("unknown phase {0}")]
     UnknownPhase(String),
 }
 
 #[derive(Deserialize)]
 struct BasicCondition {
-    #[serde(default, rename = "type")]
+    #[serde(default, rename = "type", deserialize_with = "nullable")]
     type_: String,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "nullable")]
     status: String,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "nullable")]
     reason: String,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "nullable")]
     message: String,
 }
 
+fn nullable<'de, D: serde::Deserializer<'de>>(d: D) -> Result<String, D::Error> {
+    Option::<String>::deserialize(d).map(Option::unwrap_or_default)
+}
+
 /// Computes the status of a resource given as unstructured JSON, such as a serialized `kube::api::DynamicObject`.
+///
+/// The object must carry `kind`, and `apiVersion` for grouped kinds, because they select the built-in rules.
 pub fn compute(obj: &Value) -> Result<Outcome, Error> {
+    if kind(obj).is_empty() {
+        return Err(Error::MissingKind);
+    }
     if let Some(o) = check_generic(obj)? {
         return Ok(o);
     }
@@ -113,7 +126,7 @@ fn ready_condition(obj: &Value) -> Result<Outcome, Error> {
 
 fn check_generic(obj: &Value) -> Result<Option<Outcome>, Error> {
     match obj.pointer("/metadata/deletionTimestamp") {
-        None | Some(Value::Null) => {}
+        None => {}
         Some(Value::String(s)) if s.is_empty() => {}
         Some(Value::String(_)) => {
             return Ok(Some(outcome(
@@ -128,13 +141,12 @@ fn check_generic(obj: &Value) -> Result<Option<Outcome>, Error> {
             });
         }
     }
-    let generation = int64(obj, "/metadata/generation", "metadata.generation")?;
-    let observed = int64(
-        obj,
-        "/status/observedGeneration",
-        "status.observedGeneration",
-    )?;
-    if let (Some(g), Some(o)) = (generation, observed)
+    if let Some(g) = int64(obj, "/metadata/generation", "metadata.generation")?
+        && let Some(o) = int64(
+            obj,
+            "/status/observedGeneration",
+            "status.observedGeneration",
+        )?
         && g != o
     {
         let msg = format!(
@@ -498,6 +510,12 @@ fn crd(obj: &Value) -> Result<Outcome, Error> {
 }
 
 fn conditions(obj: &Value) -> Result<Vec<BasicCondition>, Error> {
+    if !matches!(
+        obj.get("status"),
+        None | Some(Value::Null | Value::Object(_))
+    ) {
+        return Err(Error::StatusType);
+    }
     match obj.pointer("/status/conditions") {
         None | Some(Value::Null) => Ok(Vec::new()),
         Some(v) => Ok(Vec::deserialize(v)?),
@@ -506,13 +524,17 @@ fn conditions(obj: &Value) -> Result<Vec<BasicCondition>, Error> {
 
 fn int64(obj: &Value, ptr: &str, path: &'static str) -> Result<Option<i64>, Error> {
     match obj.pointer(ptr) {
-        None | Some(Value::Null) => Ok(None),
+        None => Ok(None),
         Some(v) => v.as_i64().map(Some).ok_or(Error::FieldType { path }),
     }
 }
 
 fn int(obj: &Value, ptr: &str, default: i64) -> i64 {
-    obj.pointer(ptr).and_then(Value::as_i64).unwrap_or(default)
+    let v = obj
+        .pointer(ptr)
+        .and_then(Value::as_i64)
+        .and_then(|v| i32::try_from(v).ok());
+    v.map_or(default, i64::from)
 }
 
 fn str_field<'a>(obj: &'a Value, ptr: &str, default: &'a str) -> &'a str {

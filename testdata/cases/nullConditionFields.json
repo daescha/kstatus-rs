@@ -1,0 +1,29 @@
+{
+  "expected": {
+    "Status": "InProgress",
+    "Message": "",
+    "Conditions": [
+      {
+        "type": "Reconciling",
+        "status": "True"
+      }
+    ]
+  },
+  "input": {
+    "apiVersion": "example.com/v1",
+    "kind": "Widget",
+    "metadata": {
+      "name": "w"
+    },
+    "status": {
+      "conditions": [
+        {
+          "message": null,
+          "reason": null,
+          "status": "False",
+          "type": "Ready"
+        }
+      ]
+    }
+  }
+}

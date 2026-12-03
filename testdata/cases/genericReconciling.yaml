@@ -1,0 +1,10 @@
+apiVersion: example.com/v1
+kind: Widget
+metadata:
+  name: w
+status:
+  conditions:
+  - type: Reconciling
+    status: "True"
+    reason: Progressing
+    message: working

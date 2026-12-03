@@ -1,0 +1,17 @@
+{
+  "expected": {
+    "Status": "Current",
+    "Message": "Resource is current",
+    "Conditions": []
+  },
+  "input": {
+    "apiVersion": "example.com/v1",
+    "kind": "Widget",
+    "metadata": {
+      "name": "w"
+    },
+    "status": {
+      "observedGeneration": "3"
+    }
+  }
+}

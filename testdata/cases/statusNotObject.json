@@ -1,0 +1,11 @@
+{
+  "error": "cannot restore struct from: string",
+  "input": {
+    "apiVersion": "example.com/v1",
+    "kind": "Widget",
+    "metadata": {
+      "name": "w"
+    },
+    "status": "broken"
+  }
+}

@@ -5,7 +5,8 @@ It is a Rust port of [kstatus](https://github.com/fluxcd/cli-utils/tree/main/pkg
 
 - Built-in rules cover Deployment, StatefulSet, DaemonSet, ReplicaSet, Pod, PVC, Service, Job, CronJob, PDB and CRD.
 - Every other resource follows the kstatus conventions: `observedGeneration`, then the `Reconciling`, `Stalled` and `Ready` conditions.
-- Status, message and conditions match the Go library on its own test fixtures, checked by `tests/golden.rs`.
+- Status, message and conditions match the Go library on its test fixtures and extra edge cases, checked by `tests/golden.rs`.
+- Malformed input returns an error where Go does. An object without `kind` also returns an error, because Go would report it Current.
 
 ```rust
 let deployment = serde_json::json!({
